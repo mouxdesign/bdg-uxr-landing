@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Bitcoin Design Guide your AI can actually use</title>
+<meta name="description" content="We're talking to Bitcoin and Lightning wallet builders who use AI in their workflow. Answer 3 questions and help shape the Bitcoin Design Guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @font-face{
+    font-family:'PP Palma';
+    src:url('./fonts/PPPalma-Heavy.woff2') format('woff2'),
+        url('./fonts/PPPalma-Heavy.woff') format('woff');
+    font-weight:100 900;
+    font-style:normal;
+    font-display:swap;
+  }
+  :root{
+    --bg:#FCFBF9;
+    --wash:#FBE4DC;
+    --ink:#1A1714;
+    --ink-soft:#5E574F;
+    --accent:#E8623D;
+    --accent-deep:#C9492A;
+    --line:#ECE7E0;
+    --card:#FFFFFF;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  a{color:inherit}
+
+  /* Eyebrow / mono labels */
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:13px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent-deep);
+  }
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:.55em;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:16px;
+    padding:14px 22px;border-radius:12px;text-decoration:none;
+    border:1.5px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-deep);transform:translateY(-1px)}
+  .btn-ghost{background:#F4F0EB;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{background:#EDE8E1}
+  .btn .arrow{font-size:18px;line-height:1}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(252,251,249,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'PP Palma',sans-serif;font-weight:700;font-size:17px;letter-spacing:-.01em}
+  .brand .dot{width:14px;height:14px;border-radius:4px;background:var(--accent);transform:rotate(-8deg)}
+  .nav-cta{font-size:14px;padding:9px 16px}
+
+  /* Hero */
+  .hero{position:relative;padding:88px 0 96px;overflow:hidden}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:240px;
+    background:linear-gradient(to bottom,rgba(251,228,220,0) 0%,var(--wash) 100%);z-index:0;pointer-events:none}
+  .hero .wrap{position:relative;z-index:1}
+  h1.hero-title{
+    font-family:'PP Palma',sans-serif;font-weight:700;
+    font-size:clamp(40px,7.2vw,76px);line-height:1.04;letter-spacing:-.01em;
+    max-width:14ch;margin-top:22px;
+  }
+  .sticker{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:0 .14em;border-radius:12px;transform:rotate(-3deg);
+  }
+  .hero-sub{margin-top:26px;font-size:clamp(18px,2.4vw,21px);color:var(--ink-soft);max-width:54ch}
+  .hero-sub strong{color:var(--ink);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+
+  /* Generic section */
+  section{padding:72px 0}
+  .section-head{max-width:60ch}
+  h2{font-family:'PP Palma',sans-serif;font-weight:600;font-size:clamp(26px,3.6vw,38px);line-height:1.12;letter-spacing:-.01em;margin-top:14px}
+  .lede{font-size:19px;color:var(--ink-soft);margin-top:18px;max-width:58ch}
+  .lede + .lede{margin-top:16px}
+
+  /* Why band */
+  .band{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pull{font-family:'PP Palma',sans-serif;font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.25;letter-spacing:-.015em;max-width:24ch}
+  .pull .hl{color:var(--accent-deep)}
+
+  /* Questions */
+  .q-list{margin-top:40px;display:grid;gap:20px}
+  .q{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;padding:26px 0;border-top:1px solid var(--line)}
+  .q:last-child{border-bottom:1px solid var(--line)}
+  .q-num{font-family:'Space Mono',monospace;font-weight:700;font-size:15px;color:var(--accent);padding-top:4px}
+  .q-text{font-size:clamp(19px,2.4vw,23px);font-weight:500;line-height:1.4;letter-spacing:-.01em}
+
+  /* Who */
+  .who{background:var(--card);border-radius:20px;border:1px solid var(--line);padding:40px;display:grid;gap:18px}
+  .who .tag{display:inline-flex;align-items:center;gap:8px;align-self:start;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--accent);padding:6px 12px;border-radius:8px}
+  .who p{font-size:20px;color:var(--ink)}
+  .who .specific{font-weight:600;font-family:'PP Palma',sans-serif;font-size:clamp(20px,2.6vw,26px);letter-spacing:-.01em}
+
+  /* Steps */
+  .steps{margin-top:42px;display:grid;gap:0;counter-reset:step}
+  .step{display:grid;grid-template-columns:46px 1fr;gap:22px;padding:22px 0;border-top:1px solid var(--line);align-items:start}
+  .step:last-child{border-bottom:1px solid var(--line)}
+  .step .n{counter-increment:step;font-family:'Space Mono',monospace;font-weight:700;font-size:14px;color:var(--accent);width:38px;height:38px;display:grid;place-items:center;border:1.5px solid var(--accent);border-radius:50%}
+  .step .n::before{content:counter(step,decimal-leading-zero)}
+  .step p{font-size:18px;padding-top:7px}
+
+  /* Final CTA */
+  .final{background:var(--card);border-top:1px solid var(--line);text-align:center;padding:96px 0}
+  .final h2{font-size:clamp(34px,6vw,60px);letter-spacing:-.03em}
+  .final .final-sub{color:var(--ink-soft);margin-top:16px;font-size:18px}
+  .final .btn{margin-top:32px;font-size:18px;padding:17px 30px}
+
+  /* Footer */
+  footer{padding:40px 0;border-top:1px solid var(--line);color:var(--ink-soft);font-size:14px}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  .foot-inner .brand{font-size:15px;color:var(--ink)}
+
+  /* Load animation */
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+    .reveal.d1{animation-delay:.05s}.reveal.d2{animation-delay:.13s}.reveal.d3{animation-delay:.22s}.reveal.d4{animation-delay:.3s}
+    @keyframes rise{to{opacity:1;transform:none}}
+  }
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  @media (max-width:640px){
+    section{padding:56px 0}
+    .hero{padding:60px 0 76px}
+    .who{padding:28px}
+    .q{grid-template-columns:auto 1fr;gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="dot"></span> Bitcoin Design Guide UXR</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow reveal d1">Research &middot; Bitcoin &amp; Lightning builders</p>
+    <h1 class="hero-title reveal d2">A Bitcoin Design Guide your <span class="sticker">AI</span> can actually use</h1>
+    <p class="hero-sub reveal d3">The way we build is changing fast, it&rsquo;s part of most of our workflows. We want the guide to grow alongside your workflow. So we&rsquo;d love to learn how you&rsquo;re building.</p>
+    <div class="hero-actions reveal d4">
+      <a class="btn btn-primary" href="#TALLY_FORM_URL">Let&rsquo;s talk <span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="band">
+  <div class="wrap">
+    <p class="pull"><span class="hl">Builders of 2026 are AI-native.</span> And a lot of teams are shipping without a UX designer in the room at all.</p>
+    <p class="lede">We revise a resource written for humans into something that they or their agent can pull from in the middle of the building process and exactly when they need it.</p>
+    <p class="lede">We don&rsquo;t want to assume what that looks like and so we want to hear it from you.</p>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What we&rsquo;re asking</p>
+      <h2>There are three questions that are driving this.</h2>
+    </div>
+    <div class="q-list">
+      <div class="q"><div class="q-num">01</div><div class="q-text">Is the Bitcoin Design Guide built for an age where most builders are using AI?</div></div>
+      <div class="q"><div class="q-num">02</div><div class="q-text">Can builders and their agents find what they need quickly and easily?</div></div>
+      <div class="q"><div class="q-num">03</div><div class="q-text">Are there any areas in the Bitcoin Design Guide that, if covered, would support Bitcoin and Lightning builders?</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="who">
+      <span class="tag">Who we want to hear from</span>
+      <p>If you&rsquo;re building on Bitcoin or Lightning and are using AI in your workflow we would love to speak with you.</p>
+      <p class="specific">We are specifically looking for builders of Bitcoin or Lightning wallets.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The process</p>
+      <h2>How does it work?</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n"></div><p>You&rsquo;ll fill in a quick form with just 3 questions.</p></div>
+      <div class="step"><div class="n"></div><p>We&rsquo;ll reach out with an option to hop on a call.</p></div>
+      <div class="step"><div class="n"></div><p>We&rsquo;ll meet online and chat for 30 mins to fit your schedule and timezone.</p></div>
+      <div class="step"><div class="n"></div><p>We&rsquo;ll synthesize the interviews.</p></div>
+      <div class="step"><div class="n"></div><p>Then we will build a strategy on how the Bitcoin Design Guide is packaged so that AI powered builders can use it.</p></div>
+      <div class="step"><div class="n"></div><p>We&rsquo;ll ping you once it ships!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <p class="eyebrow">Three questions and then a 30-minute call</p>
+    <h2>Let&rsquo;s talk!</h2>
+    <p class="final-sub">If you&rsquo;re building a Bitcoin or Lightning wallet with AI in the loop, this is for you.</p>
+    <a class="btn btn-primary" href="#TALLY_FORM_URL">Let&rsquo;s talk <span class="arrow">&rarr;</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="brand"><span class="dot"></span> Bitcoin Design Guide</div>
+    <div>A research initiative for AI-native Bitcoin &amp; Lightning builders.</div>
+  </div>
+</footer>
+
+</body>
+</html>
