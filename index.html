@@ -192,7 +192,20 @@
     .halo{display:none}
     .who{padding:28px}
     .q{padding:20px}
+    .cred-grid{grid-template-columns:1fr}
   }
+
+  /* Credibility */
+  .cred-grid{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .cred-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px 30px;display:flex;flex-direction:column;gap:18px}
+  .cred-role{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+  .cred-role .hl-o{color:var(--orange)}
+  .cred-role .hl-v{color:var(--violet-soft,#C9A8FF)}
+  .logo-slot{height:96px;display:flex;align-items:center;justify-content:flex-start}
+  .logo-slot img{height:72px;width:auto;display:block}
+  .logo-slot img.badge{border-radius:14px}
+  .cred-name{font-family:'PP Palma',sans-serif;font-weight:600;font-size:20px;letter-spacing:-.01em}
+  .cred-desc{font-size:15px;color:var(--ink-soft);line-height:1.5}
 </style>
 </head>
 <body>
@@ -271,6 +284,37 @@
       <div class="step"><div class="n"></div><p>We&rsquo;ll synthesize the interviews.</p></div>
       <div class="step"><div class="n"></div><p>Then we will build a strategy on how the Bitcoin Design Guide is packaged so that AI powered builders can use it.</p></div>
       <div class="step"><div class="n"></div><p>We&rsquo;ll ping you once it ships!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDIBILITY -->
+<section class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Built in public</p>
+      <h2>Made in the open, backed by teams who ship.</h2>
+      <p class="lede">This research is being done in public by the Bitcoin Design Community. Everything we learn will be shared back with the ecosystem.</p>
+    </div>
+
+    <div class="cred-grid">
+      <div class="cred-card">
+        <span class="cred-role"><span class="hl-o">&#9679;</span> Built in public by</span>
+        <div class="logo-slot"><img class="badge" src="./images/bitcoin-design-community.png" alt="Bitcoin Design Community logo"></div>
+        <div>
+          <div class="cred-name">Bitcoin Design Community</div>
+          <p class="cred-desc">An open community stewarding the Bitcoin Design Guide as a shared resource for builders.</p>
+        </div>
+      </div>
+
+      <div class="cred-card">
+        <span class="cred-role"><span class="hl-v">&#9679;</span> Supported by</span>
+        <div class="logo-slot"><img src="./images/spiral.png" alt="Spiral logo"></div>
+        <div>
+          <div class="cred-name">Spiral</div>
+          <p class="cred-desc">Spiral builds and funds public goods that make money and intelligence more open, secure, and accessible.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
